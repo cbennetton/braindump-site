@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braindump — Catch ideas. Ship projects.</title>
+<meta name="description" content="Braindump is the fastest way to capture ideas per project — by voice, text, or photo. Support and privacy information.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+    background: #0a0a10;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+      radial-gradient(600px 600px at 15% 10%, rgba(139, 102, 255, 0.18), transparent 70%),
+      radial-gradient(500px 500px at 85% 30%, rgba(255, 107, 157, 0.12), transparent 70%),
+      radial-gradient(600px 600px at 40% 95%, rgba(29, 209, 161, 0.08), transparent 70%);
+  }
+  main { max-width: 560px; padding: 48px 24px; text-align: center; }
+  .icon {
+    width: 112px; height: 112px; border-radius: 26px;
+    box-shadow: 0 12px 40px rgba(139, 102, 255, 0.45);
+  }
+  h1 {
+    margin-top: 28px;
+    font-size: 44px; font-weight: 800;
+    background: linear-gradient(90deg, #fff, rgba(255,255,255,0.65));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .tagline { margin-top: 8px; font-size: 19px; color: rgba(255,255,255,0.6); }
+  .blurb { margin-top: 24px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.75); }
+  .features {
+    margin-top: 32px; display: grid; gap: 12px; text-align: left;
+  }
+  .feature {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px; padding: 14px 18px;
+    font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.85);
+  }
+  .feature b { color: #fff; }
+  .links { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  a.button {
+    display: inline-block; padding: 13px 26px; border-radius: 999px;
+    text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  a.primary {
+    color: #fff;
+    background: linear-gradient(90deg, #8b66ff, #ff6b9d);
+    box-shadow: 0 8px 28px rgba(139, 102, 255, 0.35);
+  }
+  a.secondary {
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  footer { margin-top: 44px; font-size: 13px; color: rgba(255,255,255,0.35); }
+  footer a { color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="Braindump app icon">
+  <h1>Braindump</h1>
+  <p class="tagline">Catch ideas. Ship projects.</p>
+  <p class="blurb">
+    Braindump is the fastest way to get a thought out of your head and into the
+    right project — before it fades. Capture by voice, text, or photo in two
+    taps, sort every idea into a simple Ideas → Doing → Done backlog, and copy
+    any note to your clipboard with one tap.
+  </p>
+  <div class="features">
+    <div class="feature"><b>Two-tap capture</b> — type, talk, or snap a photo straight into a project.</div>
+    <div class="feature"><b>A backlog per project</b> — just enough structure to actually ship.</div>
+    <div class="feature"><b>Private by design</b> — everything stays on your device. No account, no tracking.</div>
+  </div>
+  <div class="links">
+    <a class="button primary" href="mailto:christopherbennett92@gmail.com">Contact support</a>
+    <a class="button secondary" href="privacy.html">Privacy policy</a>
+  </div>
+  <footer>© 2026 Christopher Bennett</footer>
+</main>
+</body>
+</html>
