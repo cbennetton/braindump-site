@@ -3,89 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Braindump — Catch ideas. Ship projects.</title>
-<meta name="description" content="Braindump is the fastest way to capture ideas per project — by voice, text, or photo. Support and privacy information.">
+<title>Braindump — Catch ideas before they fade</title>
+<meta name="description" content="Braindump is the fastest way to capture ideas per project — by voice, text or photo — and see them all on one Idea Map. Support and privacy information.">
+<meta property="og:title" content="Braindump — Catch ideas before they fade">
+<meta property="og:description" content="Capture ideas by voice, text or photo. See every idea on one map. Hand your backlog to your AI.">
+<meta property="og:image" content="https://cbennetton.github.io/braindump-site/icon.png">
+<meta name="theme-color" content="#0b0920">
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root { color-scheme: dark; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
-    background: #0a0a10;
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image:
-      radial-gradient(600px 600px at 15% 10%, rgba(139, 102, 255, 0.18), transparent 70%),
-      radial-gradient(500px 500px at 85% 30%, rgba(255, 107, 157, 0.12), transparent 70%),
-      radial-gradient(600px 600px at 40% 95%, rgba(29, 209, 161, 0.08), transparent 70%);
+  :root {
+    color-scheme: dark;
+    --bg: #08071a;
+    --ink: #ffffff;
+    --ink-2: rgba(255,255,255,0.72);
+    --ink-3: rgba(255,255,255,0.48);
+    --glass: rgba(255,255,255,0.055);
+    --rim: rgba(255,255,255,0.11);
+    --cyan: #35d6ff;
+    --violet: #8b66ff;
+    --pink: #ff4fc3;
+    --coral: #ff7a59;
   }
-  main { max-width: 560px; padding: 48px 24px; text-align: center; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(720px 620px at 12% -4%, rgba(53, 214, 255, 0.20), transparent 70%),
+      radial-gradient(680px 620px at 92% 8%, rgba(255, 79, 195, 0.20), transparent 70%),
+      radial-gradient(760px 700px at 50% 46%, rgba(139, 102, 255, 0.16), transparent 72%),
+      radial-gradient(700px 600px at 70% 100%, rgba(255, 122, 89, 0.12), transparent 70%);
+    background-attachment: fixed;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 72px 0 36px; }
   .icon {
-    width: 112px; height: 112px; border-radius: 26px;
-    box-shadow: 0 12px 40px rgba(139, 102, 255, 0.45);
+    width: 132px; height: 132px; border-radius: 30px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 18px 60px rgba(139, 102, 255, 0.55), 0 0 90px rgba(255, 79, 195, 0.28);
   }
   h1 {
-    margin-top: 28px;
-    font-size: 44px; font-weight: 800;
-    background: linear-gradient(90deg, #fff, rgba(255,255,255,0.65));
+    margin-top: 30px;
+    font-size: clamp(42px, 8vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02;
+    text-wrap: balance;
+  }
+  h1 .grad {
+    background: linear-gradient(95deg, var(--cyan), var(--violet) 45%, var(--pink) 75%, var(--coral));
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .tagline { margin-top: 8px; font-size: 19px; color: rgba(255,255,255,0.6); }
-  .blurb { margin-top: 24px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.75); }
-  .features {
-    margin-top: 32px; display: grid; gap: 12px; text-align: left;
-  }
-  .feature {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 18px; padding: 14px 18px;
-    font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.85);
-  }
-  .feature b { color: #fff; }
-  .links { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .tagline { margin: 18px auto 0; max-width: 560px; font-size: clamp(17px, 2.6vw, 20px); color: var(--ink-2); text-wrap: pretty; }
+  .cta { margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   a.button {
-    display: inline-block; padding: 13px 26px; border-radius: 999px;
-    text-decoration: none; font-weight: 600; font-size: 15px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-size: 16px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
+  a.button:hover { transform: translateY(-2px); }
   a.primary {
     color: #fff;
-    background: linear-gradient(90deg, #8b66ff, #ff6b9d);
-    box-shadow: 0 8px 28px rgba(139, 102, 255, 0.35);
+    background: linear-gradient(95deg, var(--violet), var(--pink));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 34px rgba(139, 102, 255, 0.45);
   }
   a.secondary {
-    color: rgba(255,255,255,0.85);
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--ink);
+    background: var(--glass);
+    border: 1px solid var(--rim);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
-  footer { margin-top: 44px; font-size: 13px; color: rgba(255,255,255,0.35); }
-  footer a { color: rgba(255,255,255,0.55); }
+
+  /* Screenshots */
+  .shots {
+    margin: 44px -20px 0; padding: 12px 20px 28px;
+    display: flex; gap: 18px; overflow-x: auto;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots img {
+    flex: 0 0 auto; width: min(64vw, 250px); height: auto; aspect-ratio: 1320 / 2868;
+    border-radius: 26px; scroll-snap-align: center;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 22px 50px rgba(0,0,0,0.55);
+  }
+  @media (min-width: 1080px) { .shots { justify-content: flex-start; } }
+
+  /* Sections */
+  section { padding: 44px 0 8px; }
+  h2 { font-size: clamp(26px, 4.4vw, 36px); font-weight: 800; letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+  .sub { margin: 10px auto 0; max-width: 560px; text-align: center; color: var(--ink-2); font-size: 17px; }
+  .grid { margin-top: 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.085), rgba(255,255,255,0.03));
+    border: 1px solid var(--rim);
+    border-radius: 24px; padding: 22px;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+  }
+  .badge {
+    width: 44px; height: 44px; border-radius: 13px;
+    display: grid; place-items: center; font-size: 22px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 20px var(--glow);
+    background: linear-gradient(145deg, var(--a), var(--b));
+  }
+  .card h3 { margin-top: 14px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .card p { margin-top: 6px; font-size: 15.5px; color: var(--ink-2); }
+
+  /* Support */
+  .faq { margin-top: 26px; display: grid; gap: 10px; max-width: 760px; margin-left: auto; margin-right: auto; }
+  details {
+    background: var(--glass); border: 1px solid var(--rim); border-radius: 18px; padding: 0 20px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  summary {
+    cursor: pointer; list-style: none; padding: 17px 0; font-weight: 700; font-size: 16.5px;
+    display: flex; justify-content: space-between; gap: 14px; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; font-weight: 500; color: var(--ink-3); transition: transform 0.2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 18px; color: var(--ink-2); font-size: 15.5px; }
+  .contact { margin-top: 26px; text-align: center; }
+
+  footer { margin-top: 56px; padding: 26px 0 44px; text-align: center; font-size: 14px; color: var(--ink-3); border-top: 1px solid rgba(255,255,255,0.07); }
+  footer a { color: var(--ink-2); text-decoration: none; margin: 0 8px; }
+  footer a:hover { color: #fff; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a.button { transition: none; } }
 </style>
 </head>
 <body>
 <main>
-  <img class="icon" src="icon.png" alt="Braindump app icon">
-  <h1>Braindump</h1>
-  <p class="tagline">Catch ideas. Ship projects.</p>
-  <p class="blurb">
-    Braindump is the fastest way to get a thought out of your head and into the
-    right project — before it fades. Capture by voice, text, or photo in two
-    taps, sort every idea into a simple Ideas → Doing → Done backlog, and copy
-    any note to your clipboard with one tap.
-  </p>
-  <div class="features">
-    <div class="feature"><b>Two-tap capture</b> — type, talk, or snap a photo straight into a project.</div>
-    <div class="feature"><b>A backlog per project</b> — just enough structure to actually ship.</div>
-    <div class="feature"><b>Private by design</b> — everything stays on your device. No account, no tracking.</div>
+  <header class="hero">
+    <img class="icon" src="icon.png" width="132" height="132" alt="Braindump app icon: a glossy brain in blue, violet and pink">
+    <h1>Catch ideas<br><span class="grad">before they fade.</span></h1>
+    <p class="tagline">
+      Braindump gets a thought out of your head and into the right project in
+      seconds — by voice, text or photo — then shows you all of it on one map.
+    </p>
+    <div class="cta">
+      <a class="button primary" href="https://apps.apple.com/app/id6799758258">Get it on the App Store</a>
+      <a class="button secondary" href="#support">Support</a>
+    </div>
+  </header>
+
+  <div class="shots" aria-label="Screenshots of Braindump">
+    <img src="shots/01-never-lose-an-idea.jpg" width="598" height="1300" alt="Home screen with glossy project cards and the Idea Map card" loading="eager">
+    <img src="shots/02-your-whole-brain.jpg" width="598" height="1300" alt="The Idea Map: every project as a lane, every idea flowing from Ideas to Doing to Done" loading="lazy">
+    <img src="shots/03-built-while-you-sleep.jpg" width="598" height="1300" alt="Ideas being built by Claude in the cloud" loading="lazy">
+    <img src="shots/04-bring-ideas-to-life.jpg" width="598" height="1300" alt="Connect a project to Claude, Codex, GitHub, Jira, Asana or Notion" loading="lazy">
+    <img src="shots/05-say-it.jpg" width="598" height="1300" alt="Hands-free capture: say it and it's saved" loading="lazy">
+    <img src="shots/06-in-the-car.jpg" width="598" height="1300" alt="Braindump on CarPlay" loading="lazy">
+    <img src="shots/09-ideas-doing-done.jpg" width="598" height="1300" alt="A project's board with Ideas, Doing and Done" loading="lazy">
+    <img src="shots/10-snap-text.jpg" width="598" height="1300" alt="Grab text from a photo of a whiteboard" loading="lazy">
   </div>
-  <div class="links">
-    <a class="button primary" href="mailto:christopherbennett92@gmail.com">Contact support</a>
-    <a class="button secondary" href="privacy.html">Privacy policy</a>
-  </div>
-  <footer>© 2026 Christopher Bennett</footer>
+
+  <section>
+    <h2>Everything an idea needs. Nothing it doesn't.</h2>
+    <p class="sub">A project is a home for ideas. Each one moves from Ideas to Doing to Done.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="badge" style="--a:#35d6ff;--b:#3b6bff;--glow:rgba(53,214,255,0.35)">🎙️</div>
+        <h3>Capture in seconds</h3>
+        <p>Type it, say it, or snap a whiteboard and pull out just the sentences you want. Widgets and the share sheet put every project one tap away.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="--a:#b07bff;--b:#6a3bff;--glow:rgba(139,102,255,0.4)">🧠</div>
+        <h3>The Idea Map</h3>
+        <p>Every idea in every project on one canvas. Pinch to zoom, fold projects away, search across all of it, and tap any idea to open it.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="--a:#ff7ad9;--b:#ff3d8f;--glow:rgba(255,79,195,0.35)">🚗</div>
+        <h3>Truly hands-free</h3>
+        <p>"Hey Siri, Braindump" asks which project, listens and saves. On CarPlay your projects are cards on the car's display.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="--a:#ffb36b;--b:#ff6a4d;--glow:rgba(255,122,89,0.35)">⚡️</div>
+        <h3>Built for the AI age</h3>
+        <p>Hand a whole backlog to Claude or Codex in one tap, or let Claude build ideas in the cloud while your Mac is off. GitHub, Jira, Asana and Notion connect too.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="--a:#5ff0c2;--b:#12b886;--glow:rgba(29,209,161,0.35)">✨</div>
+        <h3>Yours, down to the details</h3>
+        <p>Colours, hundreds of icons, any emoji or your own photo for each project. Put projects in any order, split work and private into Spaces.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="--a:#9aa7ff;--b:#5560e6;--glow:rgba(120,130,255,0.35)">🔒</div>
+        <h3>Private by design</h3>
+        <p>Everything lives on your device. No account, no tracking, no Braindump servers. Ideas only leave your phone when you send them somewhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p class="sub">Quick answers to the things people ask most.</p>
+    <div class="faq">
+      <details>
+        <summary>How do I reorder my projects?</summary>
+        <p>On Home, hold any project card until the cards start to wiggle, then drag it where you want it and tap Done. On the Idea Map, hold a project's coloured badge and drag it up or down. The order is the same everywhere, including widgets and CarPlay.</p>
+      </details>
+      <details>
+        <summary>The Idea Map is too big. How do I get an overview?</summary>
+        <p>Pinch to zoom out, or use the − and + buttons in the bottom corner; the button between them fits the map to your screen. Tap the small arrow on a project to fold its ideas away, or tap Fold next to the search to fold every project at once.</p>
+      </details>
+      <details>
+        <summary>How do I capture without touching my phone?</summary>
+        <p>Say "Hey Siri, Braindump". The app asks which project, listens, and saves when you pause or when you say "braindump". You can set your own save word and the dictation language in Settings.</p>
+      </details>
+      <details>
+        <summary>Braindump doesn't show up in CarPlay.</summary>
+        <p>CarPlay needs iOS 26.4 or later on your iPhone. If it still doesn't appear, open Settings → General → CarPlay, choose your car, and add Braindump to the list of apps.</p>
+      </details>
+      <details>
+        <summary>Where do I find the welcome tour again?</summary>
+        <p>Open Settings with the gear at the top of Home and scroll to the bottom: the Welcome tour card replays it.</p>
+      </details>
+      <details>
+        <summary>Is my data backed up or synced?</summary>
+        <p>Your ideas are stored on your device and are included in your normal iPhone backup. Braindump has no account and no sync server of its own.</p>
+      </details>
+    </div>
+    <p class="contact">
+      <a class="button primary" href="mailto:christopherbennett92@gmail.com?subject=Braindump%20support">Email support</a>
+    </p>
+  </section>
+
+  <footer>
+    <a href="privacy.html">Privacy policy</a>·<a href="mailto:christopherbennett92@gmail.com">Contact</a>
+    <p style="margin-top:10px">© 2026 Christopher Bennett</p>
+  </footer>
 </main>
 </body>
 </html>
